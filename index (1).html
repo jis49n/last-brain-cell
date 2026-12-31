@@ -191,7 +191,7 @@ $("openLetter").addEventListener("click",()=>{$("envelope").classList.toggle("op
 $("enterBtn").addEventListener("click",()=>{startMusic();document.querySelector("#countdown").scrollIntoView({behavior:"smooth"});});
 $("replay").addEventListener("click",()=>{refreshRandom();$("gift").textContent="🎁";$("gift").style.transform="";$("giftMessage").textContent="";$("envelope").classList.remove("open");$("openLetter").textContent="OPEN THE LETTER 💌";window.scrollTo({top:0,behavior:"smooth"});});
 
-const target=Date.UTC(2027,0,1,0,0,0);
+const target=Date.UTC(2027,0,1,0,0,0)-21600000;
 const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",hour12:false,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}); 
 function dhakaNow(){const p=parts.formatToParts(new Date());const o={};p.forEach(x=>o[x.type]=x.value);return Date.UTC(+o.year,+o.month-1,+o.day,+o.hour,+o.minute,+o.second)-21600000;}
 function updateCountdown(){let diff=target-dhakaNow();if(diff<=0){["days","hours","minutes","seconds"].forEach(id=>$(id).textContent="00");$("countNote").textContent="2027 IS HERE! LET THE CELEBRATION BEGIN!";if(!window.didCelebrate){window.didCelebrate=true;burst(180);startMusic();}return}
